@@ -42,21 +42,18 @@ void loop()
 
   if (TextToSay == "")
   {
-    {
-      WiFiClientSecure secureClient;
-      HTTPClient http;
-      secureClient.setInsecure();
-      http.begin(secureClient, "https://naas.isalman.dev/no");
-      http.GET();
-      TextToSay = http.getString();
-      TextToSay = TextToSay.substring(TextToSay.indexOf("\":\"") + 3, TextToSay.lastIndexOf("\""));
-      TextToSay.replace(" ", "%20");
-      http.end();
-    }
+    WiFiClientSecure secureClient;
+    HTTPClient http;
+    secureClient.setInsecure();
+    http.begin(secureClient, "https://naas.isalman.dev/no");
+    http.GET();
+    TextToSay = http.getString();
+    TextToSay = TextToSay.substring(TextToSay.indexOf("\":\"") + 3, TextToSay.lastIndexOf("\""));
+    TextToSay.replace(" ", "%20");
+    http.end();
     digitalWrite(LED_BUILTIN, 1);
   }
-
-  if (TextToSay && digitalRead(D0))
+  else if (digitalRead(D0))
   {
     digitalWrite(LED_BUILTIN, 0);
     out = new AudioOutputI2SNoDAC();
